@@ -19,7 +19,9 @@ conversion feature would need an explicit, local transcoder and is not included.
 
 It does not bypass DRM, logins, paywalls, or other access controls. It may not
 work with blob URLs, Media Source Extensions, segmented streams, or signed URLs
-that expire. Only download media you have permission to save.
+that expire. YouTube pages show a link to YouTube Studio instead; for your own
+uploads, use **Content → ⋮ → Download** there. Only download media you have
+permission to save.
 
 ## Install for testing
 

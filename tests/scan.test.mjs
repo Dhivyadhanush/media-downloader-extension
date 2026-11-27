@@ -73,3 +73,19 @@ test("skips elements with media keys and accepts direct media links", () => {
   assert.equal(candidates.length, 1);
   assert.equal(candidates[0].format, "MP3");
 });
+
+test("recognizes YouTube domains without matching unrelated lookalikes", () => {
+  const context = vm.createContext({
+    document: {
+      baseURI: "https://example.test/",
+      getElementById: () => ({ addEventListener() {}, classList: { toggle() {} }, replaceChildren() {} }),
+      querySelectorAll: () => []
+    },
+    URL
+  });
+  vm.runInContext(popupScript, context);
+
+  assert.equal(context.isYoutubePage("https://www.youtube.com/watch?v=abc"), true);
+  assert.equal(context.isYoutubePage("https://youtu.be/abc"), true);
+  assert.equal(context.isYoutubePage("https://notyoutube.com/video"), false);
+});

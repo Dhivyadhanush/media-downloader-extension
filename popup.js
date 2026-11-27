@@ -78,6 +78,47 @@ function setStatus(message, isError = false) {
   statusText.classList.toggle("error", isError);
 }
 
+function isYoutubePage(url) {
+  try {
+    const hostname = new URL(url).hostname.toLowerCase();
+    return hostname === "youtu.be" ||
+      hostname === "youtube.com" ||
+      hostname.endsWith(".youtube.com") ||
+      hostname === "youtube-nocookie.com" ||
+      hostname.endsWith(".youtube-nocookie.com");
+  } catch {
+    return false;
+  }
+}
+
+function renderYoutubeHelp() {
+  results.replaceChildren();
+
+  const card = document.createElement("article");
+  card.className = "media-card";
+
+  const title = document.createElement("div");
+  title.className = "media-title";
+  title.textContent = "YouTube streams aren’t supported";
+
+  const message = document.createElement("div");
+  message.className = "media-meta";
+  message.style.whiteSpace = "normal";
+  message.textContent =
+    "For your own uploads, open YouTube Studio → Content → ⋮ → Download.";
+
+  const studioButton = document.createElement("button");
+  studioButton.className = "download-button";
+  studioButton.type = "button";
+  studioButton.textContent = "Open YouTube Studio";
+  studioButton.addEventListener("click", () => {
+    browser.tabs.create({ url: "https://studio.youtube.com" });
+  });
+
+  card.append(title, message, studioButton);
+  results.append(card);
+}
+
 function renderCandidates(candidates) {
   results.replaceChildren();
   if (candidates.length === 0) {
@@ -138,6 +179,11 @@ scanButton.addEventListener("click", async () => {
     const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id || !/^https?:/.test(tab.url || "")) {
       throw new Error("Open a regular website tab and try again.");
+    }
+    if (isYoutubePage(tab.url)) {
+      renderYoutubeHelp();
+      setStatus("This extension does not download YouTube streams.");
+      return;
     }
     const [execution] = await browser.scripting.executeScript({
       target: { tabId: tab.id },
