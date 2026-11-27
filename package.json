@@ -4,6 +4,12 @@
   "private": true,
   "description": "Firefox and Zen extension for direct media downloads",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "lint": "web-ext lint --source-dir . --ignore-files \"tests\" \"tests/**\" \"scripts\" \"scripts/**\" \"node_modules/**\" \"dist/**\" \"web-ext-artifacts/**\" \"package.json\" \"package-lock.json\" \"README.md\" \"SIGNING.md\" \".git/**\" \".gitignore\"",
+    "build:xpi": "web-ext build --source-dir . --artifacts-dir dist --filename media-downloader-extension-0.1.0-unsigned.xpi --overwrite-dest --ignore-files \"tests\" \"tests/**\" \"scripts\" \"scripts/**\" \"node_modules/**\" \"dist/**\" \"web-ext-artifacts/**\" \"package.json\" \"package-lock.json\" \"README.md\" \"SIGNING.md\" \".git/**\" \".gitignore\"",
+    "sign:unlisted": "sh scripts/sign-unlisted.sh"
+  },
+  "devDependencies": {
+    "web-ext": "^10.8.0"
   }
 }

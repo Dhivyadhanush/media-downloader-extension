@@ -23,8 +23,9 @@ that expire. Only download media you have permission to save.
 
 ## Install for testing
 
-This is an unpacked development extension. Keep the project folder on your
-computer while testing.
+For development, this can be loaded as an unpacked temporary extension. For a
+normal install prompt, Mozilla must sign the `.xpi` package first; see
+[`SIGNING.md`](SIGNING.md).
 
 ### Firefox
 
@@ -35,7 +36,8 @@ computer while testing.
    press **Scan this page**.
 
 Temporary add-ons are removed when Firefox closes. For a regular installation,
-the extension must be packaged and signed through Mozilla Add-ons.
+install the signed `.xpi` from **Add-ons and themes → Extensions → gear menu →
+Install Add-on From File…**.
 
 ### Zen
 
@@ -47,6 +49,8 @@ the extension must be packaged and signed through Mozilla Add-ons.
 Zen's extension controls can vary by release. If the debugging page is
 unavailable, use Zen's add-on development/temporary extension workflow for your
 installed version. Temporary extensions may be removed when Zen restarts.
+To install a signed `.xpi`, open the Add-ons Manager and use its **Install
+Add-on From File…** option.
 
 ## Permissions
 
@@ -57,12 +61,18 @@ installed version. Temporary extensions may be removed when Zen restarts.
 The extension does not send page data to a server, request broad host access, or
 read cookies.
 
-## Development
+## Build and test
 
-No build step or third-party dependencies are required. After editing, remove
-and reload the temporary add-on from `about:debugging`.
+Install the development dependency with `npm install`. Then run:
 
-Run the small URL-filtering test suite with `npm test`.
+```sh
+npm test
+npm run lint
+npm run build:xpi
+```
+
+The unsigned test package is written to `dist/`. It is not a normal-install
+package until Mozilla signs it.
 
 ## Limitations and troubleshooting
 
