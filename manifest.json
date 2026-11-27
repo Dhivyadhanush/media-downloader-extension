@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Media Downloader",
+  "version": "0.1.0",
+  "description": "Download directly exposed media files from the current page.",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Media Downloader",
+    "default_popup": "popup.html"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "media-downloader-extension@dhivyadhanush.github.io",
+      "strict_min_version": "109.0"
+    }
+  }
+}
