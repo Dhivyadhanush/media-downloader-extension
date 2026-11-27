@@ -51,6 +51,7 @@ installed version. Temporary extensions may be removed when Zen restarts.
 ## Permissions
 
 - `activeTab`: inspect the page only after you open the extension.
+- `scripting`: run the one-time media scan you requested on that tab.
 - `downloads`: start a browser-managed download after your explicit click.
 
 The extension does not send page data to a server, request broad host access, or
@@ -60,6 +61,8 @@ read cookies.
 
 No build step or third-party dependencies are required. After editing, remove
 and reload the temporary add-on from `about:debugging`.
+
+Run the small URL-filtering test suite with `npm test`.
 
 ## Limitations and troubleshooting
 
